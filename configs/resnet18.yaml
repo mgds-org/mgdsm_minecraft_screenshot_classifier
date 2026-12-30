@@ -1,0 +1,63 @@
+model:
+  version: "2026-12-28"
+  output_dir: models
+
+download:
+  cache_dir: /srv/storage/hf/.cache
+  dataset_workers: 3
+  file_workers: 16
+  high_performance: true
+  max_retries: 3
+  offline: false
+
+preprocessing:
+  cache_enabled: true
+  num_workers: 4
+
+training:
+  seed: 42
+  device: auto
+  batch_size: 16
+  num_workers: 4
+  image_size: 224
+  validation_ratio: 0.2
+  class_weights: true
+  weight_decay: 0.0001
+  head:
+    epochs: 15
+    lr: 0.001
+  fine_tune:
+    enabled: true
+    epochs: 30
+    lr: 0.00001
+  early_stopping:
+    patience: 10
+  scheduler:
+    factor: 0.5
+    patience: 3
+    min_lr: 0.0000001
+
+datasets:
+  positive:
+    - id: mgds-org/minecraft-gameplay-frames
+      split: train
+      samples: all
+    - id: Bingsu/Gameplay_Images
+      split: train
+      include_labels: [Minecraft]
+      samples: all
+  negative:
+    - id: Voxel51/ScreenSpot-Pro
+      format: image_folder
+      directory: data
+      samples: all
+    - id: mgds-org/minecraft-memes-negatives
+      split: train
+      samples: all
+    - id: mgds-org/minecraft-skins-negatives
+      split: train
+      samples: all
+    - id: Bingsu/Gameplay_Images
+      split: train
+      exclude_labels: [Minecraft]
+      samples: all
