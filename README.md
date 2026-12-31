@@ -1,7 +1,6 @@
 # Minecraft Screenshot Classifier
 
 This binary classifier uses ResNet18 to identify screenshots of Minecraft gameplay.
-The training pipeline is based on [CCAiM](https://github.com/serbekun/CCAiM).
 
 ## Installation and setup
 
@@ -95,6 +94,19 @@ By default, the prediction script selects the model with the latest date in
 explicitly. When given a directory, the script skips subdirectories.
 For each file, it prints the predicted class and the softmax probabilities
 for both classes.
+
+## ONNX export
+
+After installing the requirements, run
+
+```bash
+python src/export_onnx.py models/resnet18_2026-12-28/best.pth
+```
+
+The script writes `best.onnx` beside the checkpoint. Use `-o path/model.onnx` to choose another path.
+Feed `images` a float32 batch shaped `[N, 3, image_size, image_size]` using the same
+RGB preprocessing as `predict.py`. Apply softmax across axis 1 of `logits` to get
+probabilities for `not_minecraft_screenshot` and `minecraft_screenshot`, in that order.
 
 ## Download and preprocessing settings
 
